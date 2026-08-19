@@ -3,11 +3,16 @@ Question 1: Create a Pod mc-pod in the mc-namespace namespace with three contain
 
 Question 2: On controlplane node, identify all CRDs related to VerticalPodAutoscaler and save their names into the file /root/vpa-crds.txt
 
+--> kubectl get crd -o custom-columns=NAME:.metadata.name --no-headers | grep -i 
+vertical > /root/vpa-crds.txt
 
-Question 3: Create a service messaging-service to expose the messaging application within the cluster on port 6379.
-Use imperative commands.
+Question 3: Create a service messaging-service to expose the messaging application within the cluster on port 6379. Use imperative commands.
+
+--> k create service clusterip messaging-service --tcp=6379:6379
 
 Question 4: Create a deployment named my-web-app using the image nginx latest with 2 replicas.
+
+--> k create deploy my-web-app --image=nginx:latest --replicas=2 --dry-run=client -o yaml > my-web.yaml
 
 
 Question 5: Expose the my-web-app created in the previous task as a service named my-web-app-service, accessible on port 30082 on the nodes of the cluster.
