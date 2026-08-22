@@ -17,6 +17,8 @@ Question 4: Create a deployment named my-web-app using the image nginx latest wi
 
 Question 5: Expose the my-web-app created in the previous task as a service named my-web-app-service, accessible on port 30082 on the nodes of the cluster.
 
+--> kubectl expose deployment my-web-app --type=NodePort --name=my-web-app-service --port=80 --target-port=80
+
 Question 6:
 apiVersion: v1 kind: Pod metadata:
 name: orange
@@ -29,7 +31,7 @@ command: ["sh", "-c", "sleeep 2"] containers:
 image: busybox:1.28
 command: ["sh", "-c", "echo The app is running! && sleep 3600"] restartPolicy: Always
 
-
+--> sleep
 
 Question 7: Create a Persistent Volume with the given specification: - Volume name: pv-analytics
 Storage: 100Mi
